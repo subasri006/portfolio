@@ -33,9 +33,10 @@
             
             <nav class="nav-menu" id="nav-menu" aria-label="Main Navigation">
                 <ul class="nav-list">
-                    <li class="nav-item"><a href="#home" class="nav-link active">Home</a></li>
+                    <li class="nav-item"><a href="#home" class="nav-link active" aria-current="page">Home</a></li>
                     <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
                     <li class="nav-item"><a href="#skills" class="nav-link">Skills</a></li>
+                    <li class="nav-item"><a href="#internship" class="nav-link">Internship</a></li>
                     <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
                     <li class="nav-item"><a href="#education" class="nav-link">Education</a></li>
                     <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
@@ -58,8 +59,9 @@
 
     <main>
         <!-- Hero Section -->
-        <section class="hero-section" id="home">
-            <div class="container hero-container">
+        <section class="hero-section page active" id="home" tabindex="-1">
+            <div class="hero-inner">
+                <div class="container hero-container">
                 <!-- Profile Photo (On mobile: displays first; On desktop: displays right) -->
                 <div class="hero-avatar-wrapper fade-in">
                     <div class="clean-profile-frame">
@@ -102,11 +104,12 @@
                         </div>
                     </div>
                 </div>
+                </div>
             </div>
         </section>
 
         <!-- About Me Section -->
-        <section class="section about-section" id="about">
+        <section class="section about-section page" id="about" tabindex="-1">
             <div class="container">
                 <div class="section-header text-center reveal">
                     <h2 class="section-title">About <span class="accent-text">Me</span></h2>
@@ -117,7 +120,7 @@
                     <div class="about-card card-shadow reveal">
                         <h3 class="about-card-title">Professional Summary</h3>
                         <p class="about-paragraph">
-                            I am an organized, dependable 4th-year <strong>B.Tech Artificial Intelligence & Data Science</strong> student at Shree Venkateshwara Hi-Tech Engineering College with an academic record of <strong>8.90 CGPA</strong>.
+                            I am an organized, dependable 4th-year <strong>B.Tech Artificial Intelligence & Data Science</strong> student at Shree Venkateshwara Hi-Tech Engineering College with an academic record of <strong>CGPA 8.85/10</strong>.
                         </p>
                         <p class="about-paragraph">
                             Possessing a strong analytical mindset and a positive attitude, I excel at managing multiple priorities under tight deadlines. I readily take on responsibility to meet team goals and contribute to collective success.
@@ -134,7 +137,7 @@
                                 <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                             </div>
                             <div>
-                                <div class="stat-number">8.90</div>
+                                <div class="stat-number">8.85/10</div>
                                 <div class="stat-label">CGPA (Honours)</div>
                             </div>
                         </div>
@@ -144,7 +147,7 @@
                                 <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
                             </div>
                             <div>
-                                <div class="stat-number">2</div>
+                                <div class="stat-number">3</div>
                                 <div class="stat-label">Major AI & Web Projects</div>
                             </div>
                         </div>
@@ -164,7 +167,7 @@
         </section>
 
         <!-- Technical Skills Section -->
-        <section class="section skills-section" id="skills">
+        <section class="section skills-section page" id="skills" tabindex="-1">
             <div class="container">
                 <div class="section-header text-center reveal">
                     <h2 class="section-title">Technical <span class="accent-text">Skills</span></h2>
@@ -215,8 +218,199 @@
             </div>
         </section>
 
+        <!-- Internship Section -->
+        <section class="section internship-section page" id="internship" tabindex="-1">
+            <div class="container">
+                <div class="section-header text-center reveal">
+                    <h2 class="section-title"><span class="accent-text">Internship</span></h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="internship-card card-shadow reveal">
+                    <!-- Left Column: Internship Details -->
+                    <div class="internship-details">
+                        <div class="internship-category-badge">ARTIFICIAL INTELLIGENCE</div>
+                        <h3 class="internship-title">Syntecxhub: Artificial Intelligence Internship</h3>
+                        <span class="internship-duration">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            23 Sep 2026 – 23 Oct 2026
+                        </span>
+
+                        <ul class="internship-list">
+                            <li class="internship-list-item">
+                                <svg class="internship-check-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Engineered an A* pathfinding algorithm to solve maze problems</span>
+                            </li>
+                            <li class="internship-list-item">
+                                <svg class="internship-check-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Designed a rule-based expert system for decision-making</span>
+                            </li>
+                            <li class="internship-list-item">
+                                <svg class="internship-check-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Coded a simple rule-based chatbot in Python</span>
+                            </li>
+                        </ul>
+
+                        <div class="internship-pills">
+                            <span class="pill">Python</span>
+                            <span class="pill">A* Algorithm</span>
+                            <span class="pill">Expert Systems</span>
+                            <span class="pill">Chatbot</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Certificate Preview (View Only) -->
+                    <div class="internship-certificate">
+                        <div class="certificate-frame" id="certificate-preview" role="button" tabindex="0" aria-label="View Syntecxhub Internship Certificate in full size">
+                            <img src="certificate.png" alt="Syntecxhub Internship Certificate of Subasri M" class="certificate-img">
+                        </div>
+                        <p class="certificate-caption">Certificate of Internship, Syntecxhub</p>
+                        <button type="button" class="btn btn-sm btn-primary certificate-view-btn" id="view-certificate-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            View Certificate
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Internship Projects Sub-Section -->
+                <div class="internship-projects-block">
+                    <div class="internship-sub-header text-center reveal">
+                        <h3 class="internship-sub-title">Internship <span class="accent-text">Projects</span></h3>
+                        <div class="section-divider"></div>
+                        <p class="internship-sub-caption">Built during my Artificial Intelligence internship at Syntecxhub</p>
+                    </div>
+
+                    <div class="internship-projects-grid">
+                        <!-- 1. Maze Solver (A* Algorithm) -->
+                        <article class="internship-mini-card card-shadow reveal">
+                            <div class="mini-card-top">
+                                <div class="mini-icon-tile" aria-hidden="true">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v6h6V3"/><path d="M3 15h6v6"/><path d="M15 15h6"/><path d="M9 9v6h6v6"/></svg>
+                                </div>
+                                <div class="mini-pills">
+                                    <span class="pill">Python</span>
+                                </div>
+                            </div>
+                            <h4 class="mini-card-title">Maze Solver (A* Algorithm)</h4>
+                            <p class="mini-card-desc">Finds the shortest path through a grid-based maze using A* search, Manhattan Distance heuristic, and console visualization.</p>
+                            <div class="mini-card-footer">
+                                <a href="https://github.com/subasri006/Syntecxhub_-Maze_-Solver." target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline btn-full-width">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                                    View Code
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- 2. Rule-Based Expert System -->
+                        <article class="internship-mini-card card-shadow reveal">
+                            <div class="mini-card-top">
+                                <div class="mini-icon-tile" aria-hidden="true">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M12 7.5v4"/><path d="M12 11.5L6 15.5"/><path d="M12 11.5l6 4"/></svg>
+                                </div>
+                                <div class="mini-pills">
+                                    <span class="pill">Python</span>
+                                </div>
+                            </div>
+                            <h4 class="mini-card-title">Rule-Based Expert System</h4>
+                            <p class="mini-card-desc">Uses IF-THEN rules, a fact base, and forward chaining to infer multi-step conclusions with console inference logging.</p>
+                            <div class="mini-card-footer">
+                                <a href="https://github.com/subasri006/Syntecxhub_-rule-based-expert-System." target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline btn-full-width">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                                    View Code
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- 3. Simple Rule-Based Chatbot -->
+                        <article class="internship-mini-card card-shadow reveal">
+                            <div class="mini-card-top">
+                                <div class="mini-icon-tile" aria-hidden="true">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/></svg>
+                                </div>
+                                <div class="mini-pills">
+                                    <span class="pill">Python</span>
+                                    <span class="pill">Flask</span>
+                                </div>
+                            </div>
+                            <h4 class="mini-card-title">Simple Rule-Based Chatbot</h4>
+                            <p class="mini-card-desc">A web-based conversational chatbot powered by Flask and deterministic regex pattern matching with timestamped logs.</p>
+                            <div class="mini-card-footer">
+                                <a href="https://github.com/subasri006/Syntecxhub_-Simple-Rule-Based-Chatbot" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline btn-full-width">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                                    View Code
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- 4. Sentiment Analysis Tool -->
+                        <article class="internship-mini-card card-shadow reveal">
+                            <div class="mini-card-top">
+                                <div class="mini-icon-tile" aria-hidden="true">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2"/><line x1="9" y1="9.5" x2="9.01" y2="9.5"/><line x1="15" y1="9.5" x2="15.01" y2="9.5"/></svg>
+                                </div>
+                                <div class="mini-pills">
+                                    <span class="pill">Python</span>
+                                    <span class="pill">scikit-learn</span>
+                                </div>
+                            </div>
+                            <h4 class="mini-card-title">Sentiment Analysis Tool</h4>
+                            <p class="mini-card-desc">Classifies raw text as positive or negative using TF-IDF features, Multinomial Naive Bayes, and an interactive CLI.</p>
+                            <div class="mini-card-footer">
+                                <a href="https://github.com/subasri006/Sentiment-Analysis-Tool" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline btn-full-width">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                                    View Code
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- 5. Face Detection & Recognition -->
+                        <article class="internship-mini-card card-shadow reveal">
+                            <div class="mini-card-top">
+                                <div class="mini-icon-tile" aria-hidden="true">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="10" r="2.5"/><path d="M8.5 16.5a3.5 3.5 0 0 1 7 0"/></svg>
+                                </div>
+                                <div class="mini-pills">
+                                    <span class="pill">Python</span>
+                                    <span class="pill">OpenCV</span>
+                                </div>
+                            </div>
+                            <h4 class="mini-card-title">Face Detection &amp; Recognition</h4>
+                            <p class="mini-card-desc">A desktop and mobile web app using OpenCV YuNet and SFace for real-time face detection and identity matching.</p>
+                            <div class="mini-card-footer">
+                                <a href="https://github.com/subasri006/Syntecxhub_-Face-Detection-Recognition" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline btn-full-width">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                                    View Code
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- 6. Personal Voice Assistant -->
+                        <article class="internship-mini-card card-shadow reveal">
+                            <div class="mini-card-top">
+                                <div class="mini-icon-tile" aria-hidden="true">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                                </div>
+                                <div class="mini-pills">
+                                    <span class="pill">Python</span>
+                                    <span class="pill">CustomTkinter</span>
+                                </div>
+                            </div>
+                            <h4 class="mini-card-title">Personal Voice Assistant</h4>
+                            <p class="mini-card-desc">An offline-capable Windows desktop voice assistant using SpeechRecognition, pyttsx3, and safe rule-based commands.</p>
+                            <div class="mini-card-footer">
+                                <a href="https://github.com/subasri006/Syntecxhub_-Personal-Voice-Assistant." target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline btn-full-width">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                                    View Code
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Projects Section -->
-        <section class="section projects-section" id="projects">
+        <section class="section projects-section page" id="projects" tabindex="-1">
             <div class="container">
                 <div class="section-header text-center reveal">
                     <h2><span class="accent-text">Projects</span></h2>
@@ -274,6 +468,32 @@
                             </a>
                         </div>
                     </div>
+
+                    <!-- Project Card 3: CivicFix -->
+                    <div class="project-card card-shadow reveal">
+                        <div class="project-header">
+                            <div class="project-category-badge">FULL-STACK WEB DEVELOPMENT</div>
+                            <h3 class="project-title">CivicFix: Smart Public Issue Reporting &amp; Resolution Platform</h3>
+                        </div>
+                        <div class="project-body">
+                            <div class="project-pills">
+                                <span class="pill">React</span>
+                                <span class="pill">Node.js</span>
+                                <span class="pill">Express</span>
+                                <span class="pill">MongoDB</span>
+                                <span class="pill">JavaScript</span>
+                            </div>
+                            <p class="project-description">
+                                A full-stack MERN civic grievance management platform connecting citizens, municipal operational staff, and city administrators with role-based access control. Features deterministic priority scoring, explainable duplicate detection with non-blocking warnings, interactive OpenStreetMap location pinning via Leaflet, and a strict complaint lifecycle state machine. Also provides live database-backed analytics with 30-day trends, category distributions, status breakdowns, and CSV exports.
+                            </p>
+                        </div>
+                        <div class="project-footer">
+                            <a href="https://smart-public-issue-reporting-resolu.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary btn-full-width">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                                Live Demo
+                            </a>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Centered View on GitHub CTA below Projects Grid -->
@@ -288,7 +508,7 @@
         </section>
 
         <!-- Education Timeline Section -->
-        <section class="section education-section" id="education">
+        <section class="section education-section page" id="education" tabindex="-1">
             <div class="container">
                 <div class="section-header text-center reveal">
                     <h2 class="section-title">Education</span></h2>
@@ -309,7 +529,7 @@
                                 </div>
                                 <div class="timeline-score">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                                    CGPA: <strong>8.90 / 10.0</strong> (Honours)
+                                    <strong>CGPA 8.85/10</strong> (Honours)
                                 </div>
                             </div>
                         </div>
@@ -338,7 +558,7 @@
         </section>
 
         <!-- Contact Section -->
-        <section class="section contact-section" id="contact">
+        <section class="section contact-section page" id="contact" tabindex="-1">
             <div class="container">
                 <div class="section-header text-center reveal">
                     <span class="section-subtitle">GET IN TOUCH</span>
@@ -459,10 +679,15 @@
         </div>
     </footer>
 
-    <!-- Back to Top Button -->
-    <button class="back-to-top" id="back-to-top" aria-label="Back to Top">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
-    </button>
+    <!-- Certificate Lightbox Modal (View Only) -->
+    <div class="lightbox-modal" id="certificate-lightbox" role="dialog" aria-modal="true" aria-label="Syntecxhub Internship Certificate Preview" aria-hidden="true">
+        <div class="lightbox-content">
+            <button type="button" class="lightbox-close" id="lightbox-close-btn" aria-label="Close Certificate Preview">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            <img src="certificate.png" alt="Syntecxhub Internship Certificate of Subasri M" class="lightbox-img">
+        </div>
+    </div>
 
     <!-- Toast Notification Container -->
     <div class="toast-wrapper" id="toast-wrapper" aria-live="polite"></div>

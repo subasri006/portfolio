@@ -23,122 +23,99 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ----------------------------------------------------------------------
-       1. HERO TYPEWRITER ANIMATION LOOP
+       1. HERO TYPEWRITER ANIMATION LOOP (Starts on Home, restarts on revisit)
        ---------------------------------------------------------------------- */
     const typewriterElement = document.getElementById('typewriter-text');
-    if (typewriterElement) {
-        const phrases = [
-            "AI & Data Science Student",
-            "Full-Stack Developer",
-            "Problem Solver"
-        ];
-        
-        let phraseIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
+    let typewriterTimer = null;
+
+    const phrases = [
+        "AI & Data Science Student",
+        "Full-Stack Developer",
+        "Problem Solver"
+    ];
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+
+    function stopTypewriter() {
+        if (typewriterTimer !== null) {
+            clearTimeout(typewriterTimer);
+            typewriterTimer = null;
+        }
+    }
+
+    function typeLoop() {
+        if (!typewriterElement) return;
+        const currentPhrase = phrases[phraseIndex];
         let typeSpeed = 100;
 
-        function typeLoop() {
-            const currentPhrase = phrases[phraseIndex];
-
-            if (isDeleting) {
-                typewriterElement.textContent = currentPhrase.substring(0, charIndex - 1);
-                charIndex--;
-                typeSpeed = 50; // Deleting speed
-            } else {
-                typewriterElement.textContent = currentPhrase.substring(0, charIndex + 1);
-                charIndex++;
-                typeSpeed = 100; // Typing speed
-            }
-
-            if (!isDeleting && charIndex === currentPhrase.length) {
-                isDeleting = true;
-                typeSpeed = 2000; // Pause at end of phrase
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                phraseIndex = (phraseIndex + 1) % phrases.length;
-                typeSpeed = 400; // Pause before typing next phrase
-            }
-
-            setTimeout(typeLoop, typeSpeed);
+        if (isDeleting) {
+            typewriterElement.textContent = currentPhrase.substring(0, charIndex - 1);
+            charIndex--;
+            typeSpeed = 50; // Deleting speed
+        } else {
+            typewriterElement.textContent = currentPhrase.substring(0, charIndex + 1);
+            charIndex++;
+            typeSpeed = 100; // Typing speed
         }
 
+        if (!isDeleting && charIndex === currentPhrase.length) {
+            isDeleting = true;
+            typeSpeed = 2000; // Pause at end of phrase
+        } else if (isDeleting && charIndex === 0) {
+            isDeleting = false;
+            phraseIndex = (phraseIndex + 1) % phrases.length;
+            typeSpeed = 400; // Pause before typing next phrase
+        }
+
+        typewriterTimer = setTimeout(typeLoop, typeSpeed);
+    }
+
+    function restartTypewriter() {
+        if (!typewriterElement) return;
+        stopTypewriter();
+        phraseIndex = 0;
+        charIndex = 0;
+        isDeleting = false;
+        typewriterElement.textContent = '';
         typeLoop();
     }
 
     /* ----------------------------------------------------------------------
-       2. STICKY NAVBAR & SCROLL ACTIVE SECTION HIGHLIGHTING
+       2. STICKY NAVBAR SHADOW & MOBILE HAMBURGER MENU
        ---------------------------------------------------------------------- */
     const navbar = document.getElementById('navbar');
     const navLinks = document.querySelectorAll('.nav-link');
-    const sections = document.querySelectorAll('section[id]');
-    const backToTopBtn = document.getElementById('back-to-top');
-
-    function handleWindowScroll() {
-        // Sticky Header Shadow
-        if (window.scrollY > 40) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-        }
-
-        // Active Section Link Highlight
-        let currentActiveSection = '';
-        const scrollPosition = window.scrollY + 180;
-
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.offsetHeight;
-
-            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-                currentActiveSection = section.getAttribute('id');
-            }
-        });
-
-        navLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === `#${currentActiveSection}`) {
-                link.classList.add('active');
-            }
-        });
-
-        // Back to top button visibility
-        if (backToTopBtn) {
-            if (window.scrollY > 400) {
-                backToTopBtn.classList.add('visible');
-            } else {
-                backToTopBtn.classList.remove('visible');
-            }
-        }
-    }
-
-    window.addEventListener('scroll', handleWindowScroll);
-
-    /* ----------------------------------------------------------------------
-       3. HAMBURGER MENU DRAWER FOR MOBILE NAVIGATION
-       ---------------------------------------------------------------------- */
     const hamburger = document.getElementById('hamburger');
     const navMenu = document.getElementById('nav-menu');
 
+    function closeMobileMenu() {
+        if (hamburger) {
+            hamburger.classList.remove('active');
+            hamburger.setAttribute('aria-expanded', 'false');
+        }
+        if (navMenu) {
+            navMenu.classList.remove('active');
+        }
+    }
+
+    if (navbar) {
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 40);
+        });
+    }
+
     if (hamburger && navMenu) {
         hamburger.addEventListener('click', () => {
-            hamburger.classList.toggle('active');
-            navMenu.classList.toggle('active');
-        });
-
-        navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                hamburger.classList.remove('active');
-                navMenu.classList.remove('active');
-            });
+            const isOpen = navMenu.classList.toggle('active');
+            hamburger.classList.toggle('active', isOpen);
+            hamburger.setAttribute('aria-expanded', String(isOpen));
         });
     }
 
     /* ----------------------------------------------------------------------
-       4. SCROLL REVEAL ANIMATIONS (Intersection Observer API)
+       3. SCROLL REVEAL OBSERVER (Re-triggered per page visit)
        ---------------------------------------------------------------------- */
-    const revealElements = document.querySelectorAll('.reveal');
-
     const revealObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -151,19 +128,112 @@ document.addEventListener('DOMContentLoaded', () => {
         rootMargin: '0px 0px -40px 0px'
     });
 
-    revealElements.forEach(el => revealObserver.observe(el));
-
-    /* ----------------------------------------------------------------------
-       5. BACK TO TOP BUTTON
-       ---------------------------------------------------------------------- */
-    if (backToTopBtn) {
-        backToTopBtn.addEventListener('click', () => {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
+    function triggerPageReveals(pageEl) {
+        const reveals = pageEl.querySelectorAll('.reveal');
+        reveals.forEach(el => {
+            revealObserver.unobserve(el);
+            el.classList.remove('active');
+        });
+        // Force reflow so display:none -> display:block transitions re-run cleanly
+        void pageEl.offsetWidth;
+        requestAnimationFrame(() => {
+            reveals.forEach(el => revealObserver.observe(el));
         });
     }
+
+    /* ----------------------------------------------------------------------
+       4. HASH-BASED MULTI-PAGE ROUTER (ONE PAGE AT A TIME, NO RELOAD)
+       ---------------------------------------------------------------------- */
+    const VALID_PAGES = ['home', 'about', 'skills', 'internship', 'projects', 'education', 'contact'];
+    const pages = Array.from(document.querySelectorAll('.page[id]'));
+    let currentPageId = null;
+
+    function resolvePageIdFromHash(hashStr) {
+        const raw = (hashStr || '').replace(/^#/, '').trim().toLowerCase();
+        return VALID_PAGES.includes(raw) ? raw : 'home';
+    }
+
+    function updateActiveNav(pageId) {
+        navLinks.forEach(link => {
+            const isMatch = link.getAttribute('href') === `#${pageId}`;
+            link.classList.toggle('active', isMatch);
+            if (isMatch) {
+                link.setAttribute('aria-current', 'page');
+            } else {
+                link.removeAttribute('aria-current');
+            }
+        });
+    }
+
+    function showPage(targetId) {
+        const pageId = VALID_PAGES.includes(targetId) ? targetId : 'home';
+        const nextPage = document.getElementById(pageId);
+        if (!nextPage) return;
+
+        closeMobileMenu();
+
+        // Close certificate lightbox if open during navigation (e.g. Back/Forward)
+        const openLightbox = document.getElementById('certificate-lightbox');
+        if (openLightbox && openLightbox.classList.contains('open')) {
+            openLightbox.classList.remove('open');
+            openLightbox.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+
+        // Remove .active from all .page containers, add .active ONLY to matching page
+        pages.forEach(page => page.classList.remove('active'));
+        nextPage.classList.add('active');
+        currentPageId = pageId;
+
+        updateActiveNav(pageId);
+
+        // Scroll instantly to top of viewport
+        window.scrollTo(0, 0);
+        if (navbar) {
+            navbar.classList.remove('scrolled');
+        }
+
+        // Re-trigger page transition and .reveal animations cleanly every visit
+        nextPage.style.animation = 'none';
+        void nextPage.offsetWidth;
+        nextPage.style.animation = '';
+
+        triggerPageReveals(nextPage);
+
+        // Restart hero typewriter when returning to Home, stop when leaving
+        if (pageId === 'home') {
+            restartTypewriter();
+        } else {
+            stopTypewriter();
+        }
+
+        nextPage.focus({ preventScroll: true });
+    }
+
+    // Intercept all internal hash links targeting a page (navbar, logo, Contact Me button, footer logo)
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+        const targetId = link.getAttribute('href').slice(1);
+        if (!VALID_PAGES.includes(targetId)) return;
+
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            closeMobileMenu();
+            if (window.location.hash !== `#${targetId}`) {
+                window.location.hash = targetId;
+            }
+            showPage(targetId);
+        });
+    });
+
+    window.addEventListener('hashchange', () => {
+        const nextId = resolvePageIdFromHash(window.location.hash);
+        if (nextId !== currentPageId) {
+            showPage(nextId);
+        }
+    });
+
+    // Show initial page from URL hash (defaults to "home")
+    showPage(resolvePageIdFromHash(window.location.hash));
 
     /* ----------------------------------------------------------------------
        5.5. MAGNETIC HOVER EFFECT ("View on GitHub" CTA)
@@ -338,5 +408,69 @@ document.addEventListener('DOMContentLoaded', () => {
             toast.style.transition = 'all 0.35s ease';
             setTimeout(() => toast.remove(), 350);
         }, 3800);
+    }
+
+    /* ----------------------------------------------------------------------
+       8. CERTIFICATE LIGHTBOX MODAL (View Only)
+       ---------------------------------------------------------------------- */
+    const certificateLightbox = document.getElementById('certificate-lightbox');
+    const certificatePreview = document.getElementById('certificate-preview');
+    const viewCertificateBtn = document.getElementById('view-certificate-btn');
+    const lightboxCloseBtn = document.getElementById('lightbox-close-btn');
+
+    if (certificateLightbox && lightboxCloseBtn) {
+        let lastFocusedElement = null;
+        let previousBodyOverflow = '';
+
+        function openCertificateLightbox(triggerEl) {
+            lastFocusedElement = triggerEl || document.activeElement;
+            previousBodyOverflow = document.body.style.overflow;
+            document.body.style.overflow = 'hidden';
+            certificateLightbox.classList.add('open');
+            certificateLightbox.setAttribute('aria-hidden', 'false');
+            lightboxCloseBtn.focus();
+        }
+
+        function closeCertificateLightbox() {
+            if (!certificateLightbox.classList.contains('open')) return;
+            certificateLightbox.classList.remove('open');
+            certificateLightbox.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = previousBodyOverflow;
+            if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+                lastFocusedElement.focus();
+            }
+        }
+
+        if (viewCertificateBtn) {
+            viewCertificateBtn.addEventListener('click', () => {
+                openCertificateLightbox(viewCertificateBtn);
+            });
+        }
+
+        if (certificatePreview) {
+            certificatePreview.addEventListener('click', () => {
+                openCertificateLightbox(certificatePreview);
+            });
+            certificatePreview.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openCertificateLightbox(certificatePreview);
+                }
+            });
+        }
+
+        lightboxCloseBtn.addEventListener('click', closeCertificateLightbox);
+
+        certificateLightbox.addEventListener('click', (e) => {
+            if (e.target === certificateLightbox) {
+                closeCertificateLightbox();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && certificateLightbox.classList.contains('open')) {
+                closeCertificateLightbox();
+            }
+        });
     }
 });
